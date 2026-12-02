@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="PLT: тренировка визуализации через сенсорное замещение «изображение → звук».">
+<meta name="description" content="PLT: visualization training through image-to-sound sensory substitution.">
 <title>PLT — Parietal Lobe Trainer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 46 L32 16 L50 46 Z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='38' y='8' width='4' height='48' fill='%234fd1c5'/%3E%3C/svg%3E">
 <style>
@@ -115,14 +115,14 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
       <span class="logo">PLT</span>
       <div>
         <h1>PLT</h1>
-        <p class="sub">Визуализация через сенсорное замещение «изображение → звук»</p>
+        <p class="sub">Visualization training through image-to-sound sensory substitution</p>
       </div>
     </div>
   </header>
 
   <section>
     <div class="stage" id="stage">
-      <canvas id="cv" aria-label="Окно сканирования фигуры"></canvas>
+      <canvas id="cv" aria-label="Shape scan window"></canvas>
       <div class="overlay"><div class="count" id="count"></div><div class="hint" id="hint"></div></div>
       <div class="tag" id="tag"></div>
     </div>
@@ -130,12 +130,12 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
   </section>
 
   <section class="card">
-    <div class="seg" role="radiogroup" aria-label="Режим">
-      <button class="seg-btn" data-mode="shape" role="radio">Фигуры</button>
-      <button class="seg-btn" data-mode="word" role="radio">Буквы и слова</button>
+    <div class="seg" role="radiogroup" aria-label="Mode">
+      <button class="seg-btn" data-mode="shape" role="radio">Shapes</button>
+      <button class="seg-btn" data-mode="word" role="radio">Letters &amp; words</button>
     </div>
     <div class="level-head">
-      <label for="level">Сложность</label>
+      <label for="level">Difficulty</label>
       <output id="levelOut"></output>
     </div>
     <input type="range" id="level" min="1" max="10" step="1">
@@ -143,83 +143,83 @@ kbd{font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:
     <p class="level-desc" id="levelDesc"></p>
 
     <div id="actIdle" class="actions">
-      <button class="btn primary" id="btnStart">Начать</button>
-      <button class="btn" id="btnDemo">Демо (глаза открыты)</button>
+      <button class="btn primary" id="btnStart">Start</button>
+      <button class="btn" id="btnDemo">Demo (eyes open)</button>
     </div>
 
     <div id="actRun" class="actions hidden">
-      <button class="btn danger" id="btnStop">Стоп</button>
+      <button class="btn danger" id="btnStop">Stop</button>
     </div>
 
     <div id="actReview" class="hidden">
       <div id="rateBox">
-        <p class="q">Насколько совпало с тем, что вы представили?</p>
+        <p class="q">How well did it match what you imagined?</p>
         <div class="chips">
-          <button class="chip" data-r="match" aria-pressed="false">Совпало</button>
-          <button class="chip" data-r="partial" aria-pressed="false">Частично</button>
-          <button class="chip" data-r="miss" aria-pressed="false">Не совпало</button>
+          <button class="chip" data-r="match" aria-pressed="false">Match</button>
+          <button class="chip" data-r="partial" aria-pressed="false">Partial</button>
+          <button class="chip" data-r="miss" aria-pressed="false">No match</button>
         </div>
       </div>
       <div class="actions">
-        <button class="btn" id="btnReplay">↻ Прослушать снова</button>
-        <button class="btn primary" id="btnNext">Далее →</button>
+        <button class="btn" id="btnReplay">↻ Listen again</button>
+        <button class="btn primary" id="btnNext">Next →</button>
       </div>
-      <button class="linkbtn" id="btnEnd">Завершить</button>
+      <button class="linkbtn" id="btnEnd">Finish</button>
     </div>
     <div class="mini" id="mini"></div>
   </section>
 
   <details class="card">
-    <summary>Настройки</summary>
+    <summary>Settings</summary>
     <div class="body">
-      <div class="row"><label for="s-duration">Длительность одного скана</label><output data-for="duration"></output>
+      <div class="row"><label for="s-duration">Scan duration</label><output data-for="duration"></output>
         <input type="range" id="s-duration" data-key="duration" min="0.5" max="3" step="0.25"></div>
-      <div class="row"><label for="s-repeats">Повторов скана</label><output data-for="repeats"></output>
+      <div class="row"><label for="s-repeats">Scan repeats</label><output data-for="repeats"></output>
         <input type="range" id="s-repeats" data-key="repeats" min="1" max="8" step="1"></div>
-      <div class="row"><label for="s-gap">Пауза между сканами</label><output data-for="gap"></output>
+      <div class="row"><label for="s-gap">Pause between scans</label><output data-for="gap"></output>
         <input type="range" id="s-gap" data-key="gap" min="0" max="1.5" step="0.1"></div>
-      <div class="row"><label for="s-countdown">Обратный отсчёт</label><output data-for="countdown"></output>
+      <div class="row"><label for="s-countdown">Countdown</label><output data-for="countdown"></output>
         <input type="range" id="s-countdown" data-key="countdown" min="0" max="10" step="1"></div>
-      <div class="row"><label for="s-volume">Громкость</label><output data-for="volume"></output>
+      <div class="row"><label for="s-volume">Volume</label><output data-for="volume"></output>
         <input type="range" id="s-volume" data-key="volume" min="0.1" max="1" step="0.05"></div>
       <hr class="sep">
-      <label class="toggle"><input type="checkbox" data-key="showDuring"><span>Показывать фигуру во время сканирования</span></label>
-      <label class="toggle"><input type="checkbox" data-key="showName"><span>Показывать название фигуры при проверке</span></label>
-      <label class="toggle"><input type="checkbox" data-key="pixel"><span>Пиксельный вид 64×64 (ровно то, что озвучивается)</span></label>
-      <label class="toggle"><input type="checkbox" data-key="stereo"><span>Стерео: звук движется слева направо</span></label>
-      <label class="toggle"><input type="checkbox" data-key="click"><span>Щелчок в начале каждого скана</span></label>
+      <label class="toggle"><input type="checkbox" data-key="showDuring"><span>Show the shape while scanning</span></label>
+      <label class="toggle"><input type="checkbox" data-key="showName"><span>Show the shape name during review</span></label>
+      <label class="toggle"><input type="checkbox" data-key="pixel"><span>Pixel view 64×64 (exactly what is sonified)</span></label>
+      <label class="toggle"><input type="checkbox" data-key="stereo"><span>Stereo: sound moves from left to right</span></label>
+      <label class="toggle"><input type="checkbox" data-key="click"><span>Click at the start of each scan</span></label>
       <hr class="sep">
-      <label class="toggle"><input type="checkbox" data-key="lower"><span>Слова: строчные буквы (по умолчанию заглавные)</span></label>
-      <label class="toggle"><input type="checkbox" data-key="stretch"><span>Слова: удлинять скан по длине слова (темп на букву постоянный)</span></label>
+      <label class="toggle"><input type="checkbox" data-key="lower"><span>Words: lowercase letters (uppercase by default)</span></label>
+      <label class="toggle"><input type="checkbox" data-key="stretch"><span>Words: stretch the scan to word length (constant time per letter)</span></label>
       <hr class="sep">
-      <div class="row"><label for="s-fLow">Нижняя частота (низ картинки)</label><output data-for="fLow"></output>
+      <div class="row"><label for="s-fLow">Low frequency (bottom of image)</label><output data-for="fLow"></output>
         <input type="range" id="s-fLow" data-key="fLow" min="200" max="1000" step="50"></div>
-      <div class="row"><label for="s-fHigh">Верхняя частота (верх картинки)</label><output data-for="fHigh"></output>
+      <div class="row"><label for="s-fHigh">High frequency (top of image)</label><output data-for="fHigh"></output>
         <input type="range" id="s-fHigh" data-key="fHigh" min="2000" max="8000" step="250"></div>
-      <div class="actions"><button class="btn" id="btnDefaults">Сбросить настройки</button></div>
+      <div class="actions"><button class="btn" id="btnDefaults">Reset settings</button></div>
     </div>
   </details>
 
   <details class="card">
-    <summary>Статистика</summary>
+    <summary>Statistics</summary>
     <div class="body">
       <div id="statsTable"></div>
       <div class="actions">
-        <button class="btn" id="btnCsv">Экспорт CSV</button>
-        <button class="btn danger" id="btnReset">Очистить</button>
+        <button class="btn" id="btnCsv">Export CSV</button>
+        <button class="btn danger" id="btnReset">Clear</button>
       </div>
     </div>
   </details>
 
   <details class="card">
-    <summary>Как это работает</summary>
+    <summary>How it works</summary>
     <div class="body prose">
-      <p>Фигура переводится в звук по принципу сенсорного замещения: картинка <b>сканируется слева направо</b> (время = горизонталь), <b>высота точки задаёт высоту тона</b> (верх — высокий, низ — низкий, экспоненциальная шкала), <b>яркость — громкость</b>. В стерео звук смещается из левого уха в правое по ходу скана.</p>
-      <p>Горизонтальная линия звучит как ровный тон, диагональ ↗ — как восходящий глиссандо, вертикальная — как короткий «аккорд-щелчок», круг — как расходящаяся и сходящаяся пара тонов.</p>
-      <p><b>Буквы и слова:</b> отдельный режим со своей шкалой — от букв из одних прямых до слов из 8–10 букв. Для слов окно вытягивается по длине слова, а скан по умолчанию удлиняется так, чтобы на каждую букву приходилось одинаковое время (это можно выключить в настройках).</p>
-      <p><b>Цикл:</b> выберите уровень → «Начать» → за время отсчёта закройте глаза → слушайте сканы и стройте образ → двойной сигнал «откройте глаза» → сравните с фигурой, отметьте результат → «Далее».</p>
-      <p>Лучше в наушниках. На iPhone, если звука нет, выключите беззвучный режим. Клавиши: <kbd>Пробел</kbd> — начать / далее, <kbd>R</kbd> — повтор, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> — оценка, <kbd>Esc</kbd> — стоп.</p>
-      <p>Метод преобразования описан Peter B. L. Meijer (The vOICe, seeingwithsound.com); здесь — независимая реализация на Web Audio. Статистика хранится только в этом браузере.</p>
+      <p>The shape is turned into sound by sensory substitution: the image is <b>scanned from left to right</b> (time = horizontal axis), <b>a point's height sets the pitch</b> (top is high, bottom is low, exponential scale), and <b>brightness sets loudness</b>. In stereo, the sound pans from the left ear to the right as the scan moves.</p>
+      <p>A horizontal line sounds like a steady tone, a ↗ diagonal like a rising glissando, a vertical line like a short "chord click", and a circle like a pair of tones that split apart and come back together.</p>
+      <p><b>Letters &amp; words:</b> a separate mode with its own scale, from letters made only of straight lines up to 8–10-letter words. For words the window stretches to fit the word, and by default the scan gets longer so each letter gets the same amount of time (you can turn this off in Settings).</p>
+      <p><b>The loop:</b> pick a level → "Start" → close your eyes during the countdown → listen to the scans and build a mental image → a double beep means "open your eyes" → compare with the shape, rate the result → "Next".</p>
+      <p>Headphones work best. On iPhone, if there is no sound, turn off silent mode. Keys: <kbd>Space</kbd> — start / next, <kbd>R</kbd> — replay, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> — rating, <kbd>Esc</kbd> — stop.</p>
+      <p>The conversion method was described by Peter B. L. Meijer (The vOICe, seeingwithsound.com); this is an independent Web Audio implementation. Statistics are stored only in this browser.</p>
     </div>
   </details>
 
@@ -275,98 +275,98 @@ function fit(strokes, box) {
   const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, tx = box.x + box.w / 2, ty = box.y + box.h / 2;
   return strokes.map(st => Object.assign({}, st, { pts: st.pts.map(([x, y]) => [tx + (x - cx) * s, ty + (y - cy) * s]) }));
 }
-const NGON_NAME = { 3: 'треугольник', 4: 'четырёхугольник', 5: 'пятиугольник', 6: 'шестиугольник' };
+const NGON_NAME = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon' };
 
 const GEN = {
-  // ---- 1: линии
-  hline: () => mk('Горизонтальная линия', [S([[-1, 0], [1, 0]])]),
-  vline: () => mk('Вертикальная линия', [S([[0, -1], [0, 1]])]),
-  diagUp: () => mk('Диагональ ↗', [S([[-1, 1], [1, -1]])]),
-  diagDown: () => mk('Диагональ ↘', [S([[-1, -1], [1, 1]])]),
-  // ---- 2: линии и углы
-  angledLine: () => { const a = pick([15, 30, 60, 75, 105, 120, 150, 165]); return mk(`Линия под углом ${a}°`, [S(rotPts([[-1, 0], [1, 0]], -deg(a)))]); },
-  plus: () => mk('Крест +', [S([[-1, 0], [1, 0]]), S([[0, -1], [0, 1]])]),
-  xcross: () => mk('Крест ×', [S([[-1, -1], [1, 1]]), S([[-1, 1], [1, -1]])]),
-  vee: () => { const v = pick([['Галочка V', [[-1, -1], [0, 1], [1, -1]]], ['Галочка Λ', [[-1, 1], [0, -1], [1, 1]]], ['Угол <', [[1, -1], [-1, 0], [1, 1]]], ['Угол >', [[-1, -1], [1, 0], [-1, 1]]]]); return mk(v[0], [S(v[1])]); },
-  corner: () => { const v = pick([['Угол └', [[-1, -1], [-1, 1], [1, 1]]], ['Угол ┘', [[1, -1], [1, 1], [-1, 1]]], ['Угол ┌', [[1, 1], [-1, 1], [-1, -1], [1, -1]].slice(1)], ['Угол ┐', [[-1, -1], [1, -1], [1, 1]]]]); return mk(v[0], [S(v[1])]); },
-  tee: () => { const k = rint(0, 3); return rotShape(mk(['Т-образная ┬', 'Т-образная ┤', 'Т-образная ┴', 'Т-образная ├'][k], [S([[-1, -1], [1, -1]]), S([[0, -1], [0, 1]])]), k * Math.PI / 2); },
+  // ---- 1: lines
+  hline: () => mk('Horizontal line', [S([[-1, 0], [1, 0]])]),
+  vline: () => mk('Vertical line', [S([[0, -1], [0, 1]])]),
+  diagUp: () => mk('Diagonal ↗', [S([[-1, 1], [1, -1]])]),
+  diagDown: () => mk('Diagonal ↘', [S([[-1, -1], [1, 1]])]),
+  // ---- 2: lines and angles
+  angledLine: () => { const a = pick([15, 30, 60, 75, 105, 120, 150, 165]); return mk(`Line at ${a}°`, [S(rotPts([[-1, 0], [1, 0]], -deg(a)))]); },
+  plus: () => mk('Cross +', [S([[-1, 0], [1, 0]]), S([[0, -1], [0, 1]])]),
+  xcross: () => mk('Cross ×', [S([[-1, -1], [1, 1]]), S([[-1, 1], [1, -1]])]),
+  vee: () => { const v = pick([['Check V', [[-1, -1], [0, 1], [1, -1]]], ['Check Λ', [[-1, 1], [0, -1], [1, 1]]], ['Angle <', [[1, -1], [-1, 0], [1, 1]]], ['Angle >', [[-1, -1], [1, 0], [-1, 1]]]]); return mk(v[0], [S(v[1])]); },
+  corner: () => { const v = pick([['Corner └', [[-1, -1], [-1, 1], [1, 1]]], ['Corner ┘', [[1, -1], [1, 1], [-1, 1]]], ['Corner ┌', [[1, 1], [-1, 1], [-1, -1], [1, -1]].slice(1)], ['Corner ┐', [[-1, -1], [1, -1], [1, 1]]]]); return mk(v[0], [S(v[1])]); },
+  tee: () => { const k = rint(0, 3); return rotShape(mk(['T-shape ┬', 'T-shape ┤', 'T-shape ┴', 'T-shape ├'][k], [S([[-1, -1], [1, -1]]), S([[0, -1], [0, 1]])]), k * Math.PI / 2); },
   parallel: () => Math.random() < 0.5
-    ? mk('Две горизонтальные линии', [S([[-1, -0.5], [1, -0.5]]), S([[-1, 0.5], [1, 0.5]])])
-    : mk('Две вертикальные линии', [S([[-0.5, -1], [-0.5, 1]]), S([[0.5, -1], [0.5, 1]])]),
-  openAngle: () => { const t = pick([30, 45, 60, 90, 120, 135, 150]); return rotShape(mk(`Угол ${t}°`, [S([[1, 0], [0, 0], [Math.cos(deg(t)), -Math.sin(deg(t))]])]), rnd(0, TAU)); },
-  // ---- 3-4: простые фигуры
-  square: () => mk('Квадрат', [S(ngon(4, 1, -Math.PI / 4), true)]),
-  tri: () => mk('Треугольник', [S(ngon(3), true)]),
-  triDown: () => mk('Треугольник вершиной вниз', [S(ngon(3, 1, Math.PI / 2), true)]),
-  circle: () => mk('Круг', [S(arc(0, 0, 1, 1, 0, TAU), true)], { noRot: true }),
-  rect: () => { const h = rnd(0.35, 0.65); return mk('Прямоугольник', [S([[-1, -h], [1, -h], [1, h], [-1, h]], true)]); },
-  rightTri: () => mk('Прямоугольный треугольник', [S([[-1, 1], [-1, -1], [1, 1]], true)]),
-  ellipse: () => mk('Эллипс', [S(arc(0, 0, 1, rnd(0.45, 0.7), 0, TAU), true)]),
-  // ---- 5: многоугольники
-  trapezoid: () => { const t = rnd(0.3, 0.65); return mk('Трапеция', [S([[-t, -0.6], [t, -0.6], [1, 0.6], [-1, 0.6]], true)]); },
-  rightTrap: () => { const t = rnd(-0.2, 0.4); return mk('Прямоугольная трапеция', [S([[-1, -0.6], [t, -0.6], [1, 0.6], [-1, 0.6]], true)]); },
-  rhombus: () => { const a = rnd(0.45, 0.8); return mk('Ромб', [S([[0, -1], [a, 0], [0, 1], [-a, 0]], true)]); },
-  parallelogram: () => { const k = rnd(0.3, 0.6); return mk('Параллелограмм', [S([[-1 + k, -0.55], [1, -0.55], [1 - k, 0.55], [-1, 0.55]], true)]); },
-  kite: () => { const y = rnd(-0.5, -0.2), w = rnd(0.5, 0.75); return mk('Дельтоид', [S([[0, -1], [w, y], [0, 1], [-w, y]], true)]); },
-  pentagon: () => mk('Пятиугольник', [S(ngon(5), true)]),
-  hexagon: () => mk('Шестиугольник', [S(ngon(6, 1, 0), true)]),
-  octagon: () => mk('Восьмиугольник', [S(ngon(8, 1, -Math.PI / 2 + Math.PI / 8), true)]),
-  // ---- 6: искажённые
+    ? mk('Two horizontal lines', [S([[-1, -0.5], [1, -0.5]]), S([[-1, 0.5], [1, 0.5]])])
+    : mk('Two vertical lines', [S([[-0.5, -1], [-0.5, 1]]), S([[0.5, -1], [0.5, 1]])]),
+  openAngle: () => { const t = pick([30, 45, 60, 90, 120, 135, 150]); return rotShape(mk(`Angle ${t}°`, [S([[1, 0], [0, 0], [Math.cos(deg(t)), -Math.sin(deg(t))]])]), rnd(0, TAU)); },
+  // ---- 3-4: simple shapes
+  square: () => mk('Square', [S(ngon(4, 1, -Math.PI / 4), true)]),
+  tri: () => mk('Triangle', [S(ngon(3), true)]),
+  triDown: () => mk('Upside-down triangle', [S(ngon(3, 1, Math.PI / 2), true)]),
+  circle: () => mk('Circle', [S(arc(0, 0, 1, 1, 0, TAU), true)], { noRot: true }),
+  rect: () => { const h = rnd(0.35, 0.65); return mk('Rectangle', [S([[-1, -h], [1, -h], [1, h], [-1, h]], true)]); },
+  rightTri: () => mk('Right triangle', [S([[-1, 1], [-1, -1], [1, 1]], true)]),
+  ellipse: () => mk('Ellipse', [S(arc(0, 0, 1, rnd(0.45, 0.7), 0, TAU), true)]),
+  // ---- 5: polygons
+  trapezoid: () => { const t = rnd(0.3, 0.65); return mk('Trapezoid', [S([[-t, -0.6], [t, -0.6], [1, 0.6], [-1, 0.6]], true)]); },
+  rightTrap: () => { const t = rnd(-0.2, 0.4); return mk('Right trapezoid', [S([[-1, -0.6], [t, -0.6], [1, 0.6], [-1, 0.6]], true)]); },
+  rhombus: () => { const a = rnd(0.45, 0.8); return mk('Rhombus', [S([[0, -1], [a, 0], [0, 1], [-a, 0]], true)]); },
+  parallelogram: () => { const k = rnd(0.3, 0.6); return mk('Parallelogram', [S([[-1 + k, -0.55], [1, -0.55], [1 - k, 0.55], [-1, 0.55]], true)]); },
+  kite: () => { const y = rnd(-0.5, -0.2), w = rnd(0.5, 0.75); return mk('Kite', [S([[0, -1], [w, y], [0, 1], [-w, y]], true)]); },
+  pentagon: () => mk('Pentagon', [S(ngon(5), true)]),
+  hexagon: () => mk('Hexagon', [S(ngon(6, 1, 0), true)]),
+  octagon: () => mk('Octagon', [S(ngon(8, 1, -Math.PI / 2 + Math.PI / 8), true)]),
+  // ---- 6: distorted
   irregular: () => {
     const n = rint(3, 6), p = [];
     for (let i = 0; i < n; i++) { const a = i * TAU / n + rnd(-0.3, 0.3) * TAU / n; const r = rnd(0.65, 1); p.push([r * Math.cos(a), r * Math.sin(a)]); }
-    return mk('Неправильный ' + NGON_NAME[n], [S(p, true)]);
+    return mk('Irregular ' + NGON_NAME[n], [S(p, true)]);
   },
-  skewQuad: () => mk('Искажённый четырёхугольник', [S([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [x + rnd(-0.4, 0.4), y + rnd(-0.4, 0.4)]), true)]),
-  star: () => { const n = pick([4, 5, 6]), k = rnd(0.35, 0.55), p = []; for (let i = 0; i < 2 * n; i++) { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? k : 1; p.push([r * Math.cos(a), r * Math.sin(a)]); } return mk(`Звезда (${n} лучей)`, [S(p, true)]); },
-  arrow: () => mk('Стрелка', [S([[-1, -0.25], [0.2, -0.25], [0.2, -0.6], [1, 0], [0.2, 0.6], [0.2, 0.25], [-1, 0.25]], true)]),
-  plusOutline: () => { const a = 0.33; return mk('Крест (контур)', [S([[-a, -1], [a, -1], [a, -a], [1, -a], [1, a], [a, a], [a, 1], [-a, 1], [-a, a], [-1, a], [-1, -a], [-a, -a]], true)]); },
-  lOutline: () => mk('L-образная фигура', [S([[-1, -1], [-0.3, -1], [-0.3, 0.3], [1, 0.3], [1, 1], [-1, 1]], true)]),
-  zigzag: () => { const n = rint(3, 6), a = rnd(0.3, 0.6), p = []; for (let i = 0; i <= n; i++) p.push([-1 + 2 * i / n, i % 2 ? a : -a]); return mk('Зигзаг', [S(p)]); },
-  // ---- 7: кривые
-  arcShape: () => { const span = deg(rnd(100, 260)), a0 = rnd(0, TAU); return mk('Дуга', [S(arc(0, 0, 1, 1, a0, a0 + span))]); },
-  semicircle: () => mk('Полукруг', [S(arc(0, 0, 1, 1, Math.PI, TAU), true)]),
-  sine: () => { const per = pick([1, 1.5, 2, 2.5]), amp = rnd(0.3, 0.5), sg = pick([1, -1]), p = []; for (let i = 0; i <= 120; i++) { const t = i / 120; p.push([-1 + 2 * t, -sg * amp * Math.sin(per * TAU * t)]); } return mk('Синусоида', [S(p)], { upright: true }); },
-  spiral: () => { const turns = rnd(1.5, 2.5), T = turns * TAU, p = [], sg = pick([1, -1]); for (let i = 0; i <= 220; i++) { const t = T * i / 220, r = 0.06 + 0.94 * t / T; p.push([r * Math.cos(sg * t), r * Math.sin(sg * t)]); } return mk('Спираль', [S(p)]); },
-  sCurve: () => mk('S-образная кривая', [S(cubic([-1, 0.6], [-0.1, -1.7], [0.1, 1.7], [1, -0.6]))]),
-  freeCurve: () => mk('Плавная кривая', [S(cubic([-1, rnd(-1, 1)], [rnd(-0.6, 0.2), rnd(-1.6, 1.6)], [rnd(-0.2, 0.6), rnd(-1.6, 1.6)], [1, rnd(-1, 1)]))]),
-  // ---- 8: смешанные контуры
-  dShape: () => mk('Фигура «D»', [S([[-0.6, 1], [-0.6, -1], ...arc(-0.6, 0, 1.4, 1, -Math.PI / 2, Math.PI / 2)], true)]),
-  drop: () => { const p = []; for (let i = 0; i < 120; i++) { const t = i / 120 * TAU; p.push([Math.sin(t) * Math.pow(Math.sin(t / 2), 1.5), -Math.cos(t)]); } return mk('Капля', [S(p, true)], { upright: true }); },
-  heart: () => { const p = []; for (let i = 0; i < 120; i++) { const t = i / 120 * TAU; p.push([Math.pow(Math.sin(t), 3), -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16]); } return mk('Сердце', [S(p, true)], { upright: true }); },
+  skewQuad: () => mk('Skewed quadrilateral', [S([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => [x + rnd(-0.4, 0.4), y + rnd(-0.4, 0.4)]), true)]),
+  star: () => { const n = pick([4, 5, 6]), k = rnd(0.35, 0.55), p = []; for (let i = 0; i < 2 * n; i++) { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? k : 1; p.push([r * Math.cos(a), r * Math.sin(a)]); } return mk(`Star (${n} points)`, [S(p, true)]); },
+  arrow: () => mk('Arrow', [S([[-1, -0.25], [0.2, -0.25], [0.2, -0.6], [1, 0], [0.2, 0.6], [0.2, 0.25], [-1, 0.25]], true)]),
+  plusOutline: () => { const a = 0.33; return mk('Cross (outline)', [S([[-a, -1], [a, -1], [a, -a], [1, -a], [1, a], [a, a], [a, 1], [-a, 1], [-a, a], [-1, a], [-1, -a], [-a, -a]], true)]); },
+  lOutline: () => mk('L-shape', [S([[-1, -1], [-0.3, -1], [-0.3, 0.3], [1, 0.3], [1, 1], [-1, 1]], true)]),
+  zigzag: () => { const n = rint(3, 6), a = rnd(0.3, 0.6), p = []; for (let i = 0; i <= n; i++) p.push([-1 + 2 * i / n, i % 2 ? a : -a]); return mk('Zigzag', [S(p)]); },
+  // ---- 7: curves
+  arcShape: () => { const span = deg(rnd(100, 260)), a0 = rnd(0, TAU); return mk('Arc', [S(arc(0, 0, 1, 1, a0, a0 + span))]); },
+  semicircle: () => mk('Semicircle', [S(arc(0, 0, 1, 1, Math.PI, TAU), true)]),
+  sine: () => { const per = pick([1, 1.5, 2, 2.5]), amp = rnd(0.3, 0.5), sg = pick([1, -1]), p = []; for (let i = 0; i <= 120; i++) { const t = i / 120; p.push([-1 + 2 * t, -sg * amp * Math.sin(per * TAU * t)]); } return mk('Sine wave', [S(p)], { upright: true }); },
+  spiral: () => { const turns = rnd(1.5, 2.5), T = turns * TAU, p = [], sg = pick([1, -1]); for (let i = 0; i <= 220; i++) { const t = T * i / 220, r = 0.06 + 0.94 * t / T; p.push([r * Math.cos(sg * t), r * Math.sin(sg * t)]); } return mk('Spiral', [S(p)]); },
+  sCurve: () => mk('S-curve', [S(cubic([-1, 0.6], [-0.1, -1.7], [0.1, 1.7], [1, -0.6]))]),
+  freeCurve: () => mk('Smooth curve', [S(cubic([-1, rnd(-1, 1)], [rnd(-0.6, 0.2), rnd(-1.6, 1.6)], [rnd(-0.2, 0.6), rnd(-1.6, 1.6)], [1, rnd(-1, 1)]))]),
+  // ---- 8: mixed outlines
+  dShape: () => mk('"D" shape', [S([[-0.6, 1], [-0.6, -1], ...arc(-0.6, 0, 1.4, 1, -Math.PI / 2, Math.PI / 2)], true)]),
+  drop: () => { const p = []; for (let i = 0; i < 120; i++) { const t = i / 120 * TAU; p.push([Math.sin(t) * Math.pow(Math.sin(t / 2), 1.5), -Math.cos(t)]); } return mk('Drop', [S(p, true)], { upright: true }); },
+  heart: () => { const p = []; for (let i = 0; i < 120; i++) { const t = i / 120 * TAU; p.push([Math.pow(Math.sin(t), 3), -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16]); } return mk('Heart', [S(p, true)], { upright: true }); },
   crescent: () => {
     const d = rnd(0.35, 0.55), r = rnd(0.8, 0.9);
     const x = (1 - r * r + d * d) / (2 * d), y = Math.sqrt(Math.max(0, 1 - x * x));
     const f0 = Math.atan2(y, x), p0 = Math.atan2(y, x - d);
-    return mk('Полумесяц', [S([...arc(0, 0, 1, 1, f0, TAU - f0), ...arc(d, 0, r, r, TAU - p0, p0)], true)]);
+    return mk('Crescent', [S([...arc(0, 0, 1, 1, f0, TAU - f0), ...arc(d, 0, r, r, TAU - p0, p0)], true)]);
   },
   blob: () => {
     const a = [rnd(0.12, 0.25), rnd(0.1, 0.2), rnd(0.05, 0.12)], ph = [rnd(0, TAU), rnd(0, TAU), rnd(0, TAU)], p = [];
     for (let i = 0; i < 120; i++) { const t = i / 120 * TAU; const r = 1 + a[0] * Math.sin(2 * t + ph[0]) + a[1] * Math.sin(3 * t + ph[1]) + a[2] * Math.sin(5 * t + ph[2]); p.push([r * Math.cos(t), r * Math.sin(t)]); }
-    return mk('Плавная клякса', [S(p, true)]);
+    return mk('Smooth blob', [S(p, true)]);
   },
-  concave: () => { const n = rint(6, 9), p = []; for (let i = 0; i < n; i++) { const a = i * TAU / n + rnd(-0.2, 0.2) * TAU / n, r = i % 2 ? rnd(0.35, 0.6) : rnd(0.8, 1); p.push([r * Math.cos(a), r * Math.sin(a)]); } return mk('Невыпуклый многоугольник', [S(p, true)]); },
-  house: () => mk('Домик', [S([[-1, 1], [-1, -0.1], [0, -1], [1, -0.1], [1, 1]], true)], { upright: true }),
-  arch: () => mk('Арка', [S([[-1, 1], [-1, -0.1], ...arc(0, -0.1, 1, 0.9, Math.PI, TAU), [1, 1]], true)], { upright: true }),
+  concave: () => { const n = rint(6, 9), p = []; for (let i = 0; i < n; i++) { const a = i * TAU / n + rnd(-0.2, 0.2) * TAU / n, r = i % 2 ? rnd(0.35, 0.6) : rnd(0.8, 1); p.push([r * Math.cos(a), r * Math.sin(a)]); } return mk('Concave polygon', [S(p, true)]); },
+  house: () => mk('House', [S([[-1, 1], [-1, -0.1], [0, -1], [1, -0.1], [1, 1]], true)], { upright: true }),
+  arch: () => mk('Arch', [S([[-1, 1], [-1, -0.1], ...arc(0, -0.1, 1, 0.9, Math.PI, TAU), [1, 1]], true)], { upright: true }),
 };
 
 const LEVELS = [
-  { name: 'Линии', desc: 'Одна прямая: горизонталь, вертикаль или диагональ. Высота горизонтали меняется — тренирует связь «высота ↔ тон».', pool: ['hline', 'vline', 'diagUp', 'diagDown'] },
-  { name: 'Линии и углы', desc: 'Линии под разными углами, кресты, галочки, прямые и острые углы, Т-образные, параллельные.', pool: ['angledLine', 'plus', 'xcross', 'vee', 'corner', 'tee', 'parallel', 'openAngle'] },
-  { name: 'Простые фигуры', desc: 'Квадрат, треугольник, круг — по центру, без поворотов.', pool: ['square', 'tri', 'triDown', 'circle'] },
-  { name: 'Простые фигуры+', desc: 'Плюс прямоугольник, эллипс, прямоугольный треугольник; повороты, смещения, иногда заливка.', pool: ['square', 'tri', 'circle', 'rect', 'rightTri', 'ellipse'] },
-  { name: 'Многоугольники', desc: 'Трапеции, ромб, параллелограмм, дельтоид, 5-, 6-, 8-угольники.', pool: ['trapezoid', 'rightTrap', 'rhombus', 'parallelogram', 'kite', 'pentagon', 'hexagon', 'octagon'] },
-  { name: 'Искажённые фигуры', desc: 'Неправильные многоугольники, звёзды, стрелки, кресты, зигзаги; любой поворот.', pool: ['irregular', 'skewQuad', 'star', 'arrow', 'plusOutline', 'lOutline', 'zigzag'] },
-  { name: 'Кривые', desc: 'Дуги, полукруг, синусоиды, спирали, S-кривые, свободные кривые.', pool: ['arcShape', 'semicircle', 'sine', 'spiral', 'sCurve', 'freeCurve'] },
-  { name: 'Смешанные контуры', desc: 'Прямые + кривые и невыпуклые формы: «D», капля, сердце, полумесяц, клякса, домик, арка.', pool: ['dShape', 'drop', 'heart', 'crescent', 'blob', 'concave', 'house', 'arch'] },
-  { name: 'Две фигуры', desc: 'Две фигуры уровней 3–6 в разных частях поля: что и где.', multi: { n: [2, 2], src: [3, 4, 5, 6] } },
-  { name: 'Сцены', desc: '2–3 сложные фигуры уровней 5–8 в произвольной раскладке.', multi: { n: [2, 3], src: [5, 6, 7, 8] } },
+  { name: 'Lines', desc: 'A single straight line: horizontal, vertical or diagonal. The height of the horizontal line varies, training the height ↔ pitch link.', pool: ['hline', 'vline', 'diagUp', 'diagDown'] },
+  { name: 'Lines & angles', desc: 'Lines at various angles, crosses, check marks, right and acute angles, T-shapes, parallel lines.', pool: ['angledLine', 'plus', 'xcross', 'vee', 'corner', 'tee', 'parallel', 'openAngle'] },
+  { name: 'Simple shapes', desc: 'Square, triangle, circle: centered, no rotation.', pool: ['square', 'tri', 'triDown', 'circle'] },
+  { name: 'Simple shapes+', desc: 'Adds rectangle, ellipse and right triangle; rotations, offsets, sometimes filled.', pool: ['square', 'tri', 'circle', 'rect', 'rightTri', 'ellipse'] },
+  { name: 'Polygons', desc: 'Trapezoids, rhombus, parallelogram, kite, pentagon, hexagon, octagon.', pool: ['trapezoid', 'rightTrap', 'rhombus', 'parallelogram', 'kite', 'pentagon', 'hexagon', 'octagon'] },
+  { name: 'Distorted shapes', desc: 'Irregular polygons, stars, arrows, crosses, zigzags; any rotation.', pool: ['irregular', 'skewQuad', 'star', 'arrow', 'plusOutline', 'lOutline', 'zigzag'] },
+  { name: 'Curves', desc: 'Arcs, semicircle, sine waves, spirals, S-curves, free-form curves.', pool: ['arcShape', 'semicircle', 'sine', 'spiral', 'sCurve', 'freeCurve'] },
+  { name: 'Mixed outlines', desc: 'Straight + curved and concave forms: "D", drop, heart, crescent, blob, house, arch.', pool: ['dShape', 'drop', 'heart', 'crescent', 'blob', 'concave', 'house', 'arch'] },
+  { name: 'Two shapes', desc: 'Two shapes from levels 3–6 in different parts of the field: what and where.', multi: { n: [2, 2], src: [3, 4, 5, 6] } },
+  { name: 'Scenes', desc: '2–3 complex shapes from levels 5–8 in a random layout.', multi: { n: [2, 3], src: [5, 6, 7, 8] } },
 ];
 
 function post(level, sh) {
   if (level === 4) {
     if (!sh.noRot) rotShape(sh, deg(pick([0, 0, 15, 30, 45, 60, 90])));
-    if (Math.random() < 0.25 && sh.strokes.every(s => s.closed)) { sh.strokes.forEach(s => s.fill = true); sh.name += ' (закрашен)'; }
+    if (Math.random() < 0.25 && sh.strokes.every(s => s.closed)) { sh.strokes.forEach(s => s.fill = true); sh.name += ' (filled)'; }
   } else if (level === 5) {
     rotShape(sh, deg(pick([0, 0, 0, 15, -15, 30, -30, 90, 180])));
   } else if (level >= 6) {
@@ -414,33 +414,33 @@ function generate(level) {
   return { name: names.join(' + '), strokes };
 }
 
-// ---------- буквы и слова ----------
-const LET_STRAIGHT = 'ГТПНЕШ'.split('');
-const LET_DIAG = 'АИКЛМХЖДУЙ'.split('');
-const LET_ROUND = 'ОСЭРБВЗЮЯФЧЬЫЩЦ'.split('');
-const SYLLABLES = 'ДА НО ТЫ МЫ ВЫ ОН УМ ЮГ ДО ПО ЗА НА ОТ ИЗ ИЛ ОМ ЯД МА ПА ТО КА РА ЛИ НУ СО МИ ЛО ДЕ БЫ ВО'.split(' ');
+// ---------- letters and words ----------
+const LET_STRAIGHT = 'EFHILT'.split('');
+const LET_DIAG = 'AKMNVWXYZ'.split('');
+const LET_ROUND = 'BCDGJOPQRSU'.split('');
+const SYLLABLES = 'GO NO UP WE ME HE IT IS AT ON IN TO DO SO BY OR IF US AN AM OK HI MY BE OX AS OF ID LO YO'.split(' ');
 const WORDS = (
-  'ДОМ КОТ ЛЕС СОК НОС РОТ МИР ЛУК ДУБ СЫР ЧАЙ ЖУК ШАР ЛЕВ МАК БОР ГОД ДЫМ ЗУБ КИТ КОД МЯЧ НОЖ ПОЛ ПУХ РАК РИС СОН СУП ТОК УХО ЯМА ОСА ИВА ЕЛЬ ЛУЧ ВЕС ЛАК ЖАР ЛОБ МЕЛ ПАР ТАЗ ФЕН ХОР ШУМ ЩИТ ' +
-  'ЛИСА РЫБА ЛУНА ЗИМА КОЗА НОГА РУКА ВОДА ГОРА МАМА ПАПА СОВА ТОРТ ЛИФТ ДЕНЬ ТИГР КРАН МОСТ ПОЛЕ МОРЕ НЕБО СЛОН ВОЛК ЗАЯЦ КОНЬ СНЕГ ЛЕТО ОКНО СТОЛ СТУЛ ШКАФ ЧАСЫ ХЛЕБ СОЛЬ ЗВУК ГЛАЗ МОЗГ НЕРВ МАЯК ЛАПА ЖИРАФ ' +
-  'КНИГА РУЧКА ЛОЖКА ВИЛКА ЧАШКА МЫШКА ПТИЦА РЕЧКА ВЕТЕР БЕРЕГ ПОЕЗД ВЕТКА ДОСКА КОШКА ГРУША ВИШНЯ ЛИМОН АРБУЗ ТЫКВА КАПЛЯ ВОЛНА ГОЛОС РАДИО КАРТА ПАРУС ЯКОРЬ ЛАМПА ДВЕРЬ ДОЖДЬ ОКЕАН ТЕАТР ' +
-  'СОЛНЦЕ ОБЛАКО ЗВЕЗДА СОБАКА ЛОШАДЬ ЯБЛОКО НЕЙРОН СИНАПС МУЗЫКА ЗВОНОК КОМПАС ДЕРЕВО ГОЛУБЬ МОЛОКО МАШИНА РАКЕТА ОСТРОВ ВУЛКАН ПАМЯТЬ ' +
-  'ПЛАНЕТА КАРТИНА ЗЕРКАЛО ВОРОБЕЙ КОРАБЛЬ ТРАМВАЙ ПОДУШКА ТЕЛЕФОН КОРТЕКС АВТОБУС ПАРОВОЗ ' +
-  'ЛАБИРИНТ ВНИМАНИЕ МОЗЖЕЧОК ЧЕРЕПАХА ДИНОЗАВР КРОКОДИЛ АПЕЛЬСИН ШОКОЛАД КАРАНДАШ СНЕЖИНКА МЕТРОНОМ ГОРИЗОНТ ' +
-  'ГИППОКАМП ВЕЛОСИПЕД КОМПЬЮТЕР ПОДСОЛНУХ ТЕЛЕВИЗОР ВОСПРИЯТИЕ МАГНИТОФОН'
+  'CAT DOG SUN SKY BOX CUP HAT KEY MAP PEN RED SEA TOP WEB ZOO ART BED BUS EGG EYE FAN FOX ICE INK JAM LEG MUD NET OWL PIG RUG SAW TOY VAN WAX YAK ARM BAT CAR HEN JAR LOG NUT OAK POT RAT TEA ' +
+  'FISH MOON TREE LAMP DOOR BIRD BOOK CAKE DUCK FROG GOAT HAND KITE LION MILK NEST PARK RAIN ROAD SALT SHIP SNOW STAR TIME WAVE WIND WOLF BELL CLOCK COIN DRUM FIRE GOLD HILL LAKE ROSE ' +
+  'APPLE BEACH BREAD CHAIR CLOUD DREAM EARTH FLAME GLASS HORSE HOUSE LEMON MOUSE MUSIC OCEAN PIANO PLANT RIVER SHEEP SNAKE SPOON STONE TABLE TIGER TRAIN WATER WHALE RADIO TOWER ' +
+  'ANCHOR BASKET BRIDGE CAMERA CANDLE CASTLE GARDEN ISLAND JUNGLE MIRROR NEURON PLANET ROCKET SILVER SPIDER SUMMER WINDOW SYNAPSE CORTEX ' +
+  'BALLOON BICYCLE BLANKET CABBAGE COMPASS DOLPHIN GIRAFFE LIBRARY MACHINE PENGUIN RAINBOW THUNDER TRUMPET VOLCANO MEMORY ' +
+  'ELEPHANT DINOSAUR MOUNTAIN SANDWICH UMBRELLA HOSPITAL KEYBOARD MAGNETIC MUSHROOM SNOWFLAKE METRONOME HORIZON ' +
+  'CROCODILE CHOCOLATE BUTTERFLY TELESCOPE ATTENTION PERCEPTION LABYRINTH TELEPHONE DICTIONARY'
 ).split(' ');
 const byLen = (a, b) => WORDS.filter(w => w.length >= a && w.length <= b);
 
 const LEVELS_W = [
-  { name: 'Простые буквы', desc: 'Буквы только из прямых линий: Г, Т, П, Н, Е, Ш.', pool: () => LET_STRAIGHT },
-  { name: 'Буквы с диагоналями', desc: 'А, И, К, Л, М, Х, Ж, Д, У, Й — наклонные штрихи.', pool: () => LET_DIAG },
-  { name: 'Округлые буквы', desc: 'О, С, Э, Р, Б, В, З, Ю, Я, Ф и др. — дуги и петли.', pool: () => LET_ROUND },
-  { name: 'Любая буква', desc: 'Весь алфавит вперемешку.', pool: () => [...LET_STRAIGHT, ...LET_DIAG, ...LET_ROUND, 'Г', 'Ъ', 'Е'] },
-  { name: 'Две буквы', desc: 'Короткие слова и слоги из двух букв: ДА, МЫ, КА…', pool: () => SYLLABLES },
-  { name: 'Слова: 3 буквы', desc: 'ДОМ, КОТ, ЛЕС…', pool: () => byLen(3, 3) },
-  { name: 'Слова: 4 буквы', desc: 'ЛИСА, МОСТ, СНЕГ…', pool: () => byLen(4, 4) },
-  { name: 'Слова: 5 букв', desc: 'КНИГА, ВЕТЕР, ЛАМПА…', pool: () => byLen(5, 5) },
-  { name: 'Слова: 6–7 букв', desc: 'НЕЙРОН, ПЛАНЕТА, КОРТЕКС…', pool: () => byLen(6, 7) },
-  { name: 'Длинные слова', desc: '8–10 букв: ЛАБИРИНТ, ГИППОКАМП, ВОСПРИЯТИЕ…', pool: () => byLen(8, 10) },
+  { name: 'Simple letters', desc: 'Letters made only of straight lines: E, F, H, I, L, T.', pool: () => LET_STRAIGHT },
+  { name: 'Diagonal letters', desc: 'A, K, M, N, V, W, X, Y, Z: slanted strokes.', pool: () => LET_DIAG },
+  { name: 'Round letters', desc: 'B, C, D, G, J, O, P, Q, R, S, U: arcs and loops.', pool: () => LET_ROUND },
+  { name: 'Any letter', desc: 'The whole alphabet, mixed.', pool: () => [...LET_STRAIGHT, ...LET_DIAG, ...LET_ROUND] },
+  { name: 'Two letters', desc: 'Short two-letter words: GO, UP, WE…', pool: () => SYLLABLES },
+  { name: 'Words: 3 letters', desc: 'CAT, SUN, BOX…', pool: () => byLen(3, 3) },
+  { name: 'Words: 4 letters', desc: 'FISH, MOON, TREE…', pool: () => byLen(4, 4) },
+  { name: 'Words: 5 letters', desc: 'APPLE, CLOUD, RIVER…', pool: () => byLen(5, 5) },
+  { name: 'Words: 6–7 letters', desc: 'NEURON, PLANET, CORTEX…', pool: () => byLen(6, 7) },
+  { name: 'Long words', desc: '8–10 letters: ELEPHANT, LABYRINTH, PERCEPTION…', pool: () => byLen(8, 10) },
 ];
 function generateWord(level, lower) {
   const w = pick(LEVELS_W[level - 1].pool());
@@ -475,14 +475,14 @@ function drawStrokes(g, strokes, size, color, lw) {
 const WORD_FONT = '700 50px "Arial", "Helvetica Neue", Helvetica, "Liberation Sans", Roboto, sans-serif';
 const LETTER_GAP = 7, WORD_PAD = 8;
 let measureCtx = null;
-// Раскладка слова в координатах сетки: высота 64, ширина по длине слова
+// Lay out the word in grid coordinates: height 64, width follows word length
 function layoutWord(sh) {
   measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
   const g = measureCtx; g.font = WORD_FONT;
   const chars = [...sh.text], widths = chars.map(ch => g.measureText(ch).width);
   const total = widths.reduce((a, b) => a + b, 0) + LETTER_GAP * (chars.length - 1);
   const W = Math.max(GH, Math.ceil(total + 2 * WORD_PAD));
-  const m = g.measureText(sh.text.toUpperCase() === sh.text ? 'НДЩ' : 'нд');
+  const m = g.measureText(sh.text.toUpperCase() === sh.text ? 'HQ' : 'hdgy');
   const asc = m.actualBoundingBoxAscent || 36, desc = m.actualBoundingBoxDescent || 0;
   let x = (W - total) / 2; const pos = [];
   chars.forEach((ch, i) => { pos.push([ch, x]); x += widths[i] + LETTER_GAP; });
@@ -629,7 +629,7 @@ function tick() {
   } else if (now < tl.end) {
     setPhase('scan');
     const e = now - tl.scanStart, k = Math.floor(e / tl.per), w = e - k * tl.per;
-    setText($('#status'), (tl.eyes ? 'Слушайте и стройте образ' : 'Смотрите и слушайте') + ` · скан ${Math.min(k + 1, tl.reps)} из ${tl.reps}`);
+    setText($('#status'), (tl.eyes ? 'Listen and build the image' : 'Watch and listen') + ` · scan ${Math.min(k + 1, tl.reps)} of ${tl.reps}`);
     drawStage(w <= tl.dur ? w / tl.dur : null);
   } else if (now < tl.finish) {
     setPhase('post'); drawStage(null);
@@ -679,26 +679,26 @@ function updateUI() {
   $('#level').disabled = playing;
   document.querySelectorAll('.seg-btn').forEach(b => { b.disabled = playing; b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)); });
   $('#rateBox').classList.toggle('hidden', !trial || trial.demo);
-  $('#btnNext').textContent = mode === 'demo' ? 'Следующая (демо) →' : 'Далее →';
+  $('#btnNext').textContent = mode === 'demo' ? 'Next (demo) →' : 'Next →';
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(!!(trial && trial.rec && trial.rec.rating === c.dataset.r))));
 
   const hint = $('#hint'), count = $('#count');
   hint.classList.remove('big');
-  if (phase === 'idle') { setText(count, ''); setText(hint, 'Наденьте наушники и нажмите «Начать»'); }
-  else if (phase === 'countdown') setText(hint, 'Закройте глаза');
-  else if (phase === 'scan') { setText(count, ''); setText(hint, figureVisible() ? '' : '♪ слушайте…'); }
-  else if (phase === 'post') { setText(count, ''); setText(hint, tl && tl.eyes ? 'Откройте глаза' : ''); hint.classList.add('big'); }
+  if (phase === 'idle') { setText(count, ''); setText(hint, 'Put on headphones and press "Start"'); }
+  else if (phase === 'countdown') setText(hint, 'Close your eyes');
+  else if (phase === 'scan') { setText(count, ''); setText(hint, figureVisible() ? '' : '♪ listen…'); }
+  else if (phase === 'post') { setText(count, ''); setText(hint, tl && tl.eyes ? 'Open your eyes' : ''); hint.classList.add('big'); }
   else { setText(count, ''); setText(hint, ''); }
 
   const st = $('#status');
-  if (phase === 'idle') setText(st, 'Выберите сложность. Отсчёт → закрыть глаза → слушать → открыть и сравнить.');
-  else if (phase === 'countdown') setText(st, 'Приготовьтесь…');
-  else if (phase === 'post') setText(st, tl && tl.eyes ? 'Откройте глаза' : '');
-  const wide = stage.classList.contains('wide'), what = trial && trial.shape.kind === 'word' ? (trial.shape.text.length > 1 ? 'это слово' : 'эта буква') : 'эта фигура';
+  if (phase === 'idle') setText(st, 'Pick a difficulty. Countdown → close eyes → listen → open and compare.');
+  else if (phase === 'countdown') setText(st, 'Get ready…');
+  else if (phase === 'post') setText(st, tl && tl.eyes ? 'Open your eyes' : '');
+  const wide = stage.classList.contains('wide'), what = trial && trial.shape.kind === 'word' ? (trial.shape.text.length > 1 ? 'this word' : 'this letter') : 'this shape';
   const showName = figureVisible() && settings.showName && (phase === 'review' || (tl && !tl.eyes));
   if (phase === 'review') {
-    let msg = trial && trial.demo ? `Так звучит ${what}. Можно прослушать ещё раз.` : 'Сравните представленный образ с тем, что на экране';
-    if (wide && showName) msg = `«${trial.shape.name}» · ` + msg;
+    let msg = trial && trial.demo ? `This is how ${what} sounds. You can listen again.` : 'Compare the image you built with what is on screen';
+    if (wide && showName) msg = `"${trial.shape.name}" · ` + msg;
     setText(st, msg);
   }
 
@@ -725,7 +725,7 @@ function drawStage(progress) {
     const lw = Math.max(2, Hp / 220); g.fillStyle = '#4fd1c5'; g.fillRect(x - lw / 2, 0, lw, Hp);
   }
 }
-// окно: квадрат для фигур и букв, вытянутое по длине слова для слов
+// window: square for shapes and letters, stretched to word length for words
 function fitStage() {
   const W = trial && trial.grid ? trial.grid.W : GW, wide = W > GW;
   stage.classList.toggle('wide', wide);
@@ -760,12 +760,12 @@ function aggregate() {
 }
 function renderStats() {
   const by = aggregate(), lvl = curLevel(), s = by[settings.mode + ':' + lvl];
-  const lab = isWord() ? 'Слова, уровень' : 'Фигуры, уровень';
-  $('#mini').textContent = s ? `${lab} ${lvl}: попыток ${s.n} · совпало ${pct(s.match, s.rated)} · частично ${pct(s.partial, s.rated)}` : `${lab} ${lvl}: попыток пока нет`;
+  const lab = isWord() ? 'Words, level' : 'Shapes, level';
+  $('#mini').textContent = s ? `${lab} ${lvl}: ${s.n} attempts · match ${pct(s.match, s.rated)} · partial ${pct(s.partial, s.rated)}` : `${lab} ${lvl}: no attempts yet`;
   const rows = Object.values(by).sort((a, b) => (a.mode === b.mode ? a.level - b.level : a.mode === 'shape' ? -1 : 1));
-  if (!rows.length) { $('#statsTable').innerHTML = '<p class="mini">Пока нет данных.</p>'; return; }
-  let html = '<table><thead><tr><th>Режим · уровень</th><th>Попыток</th><th>Совпало</th><th>Частично</th><th>Нет</th></tr></thead><tbody>';
-  for (const x of rows) html += `<tr><td>${x.mode === 'word' ? 'Слова' : 'Фигуры'} ${x.level} · ${levelName(x.mode, x.level)}</td><td>${x.n}</td><td>${pct(x.match, x.rated)}</td><td>${pct(x.partial, x.rated)}</td><td>${pct(x.miss, x.rated)}</td></tr>`;
+  if (!rows.length) { $('#statsTable').innerHTML = '<p class="mini">No data yet.</p>'; return; }
+  let html = '<table><thead><tr><th>Mode · level</th><th>Attempts</th><th>Match</th><th>Partial</th><th>No</th></tr></thead><tbody>';
+  for (const x of rows) html += `<tr><td>${x.mode === 'word' ? 'Words' : 'Shapes'} ${x.level} · ${levelName(x.mode, x.level)}</td><td>${x.n}</td><td>${pct(x.match, x.rated)}</td><td>${pct(x.partial, x.rated)}</td><td>${pct(x.miss, x.rated)}</td></tr>`;
   $('#statsTable').innerHTML = html + '</tbody></table>';
 }
 function exportCsv() {
@@ -779,8 +779,8 @@ function exportCsv() {
 }
 
 const FMT = {
-  duration: v => v.toFixed(2) + ' с', repeats: v => v + '×', gap: v => v.toFixed(1) + ' с',
-  countdown: v => v ? v + ' с' : 'выкл', volume: v => Math.round(v * 100) + '%', fLow: v => v + ' Гц', fHigh: v => v + ' Гц'
+  duration: v => v.toFixed(2) + ' s', repeats: v => v + '×', gap: v => v.toFixed(1) + ' s',
+  countdown: v => v ? v + ' s' : 'off', volume: v => Math.round(v * 100) + '%', fLow: v => v + ' Hz', fHigh: v => v + ' Hz'
 };
 function renderOutputs() { document.querySelectorAll('output[data-for]').forEach(o => { const k = o.dataset.for; o.textContent = FMT[k](settings[k]); }); }
 function bindSettings() {
@@ -817,7 +817,7 @@ $('#btnReplay').onclick = replay;
 $('#btnEnd').onclick = endSession;
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => rate(c.dataset.r));
 $('#btnCsv').onclick = exportCsv;
-$('#btnReset').onclick = () => { if (confirm('Удалить всю статистику?')) { history = []; save('plt.history', history); renderStats(); } };
+$('#btnReset').onclick = () => { if (confirm('Delete all statistics?')) { history = []; save('plt.history', history); renderStats(); } };
 $('#btnDefaults').onclick = () => { const keep = { mode: settings.mode, level: settings.level, levelW: settings.levelW }; Object.assign(settings, DEF, keep); save('plt.settings', settings); bindSettings(); onSetting('volume'); };
 
 document.addEventListener('keydown', e => {
