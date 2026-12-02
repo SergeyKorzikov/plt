@@ -1,22 +1,22 @@
 # PLT
 
-Тренажёр визуализации через сенсорное замещение «изображение → звук» (принцип The vOICe, P. B. L. Meijer; независимая реализация на Web Audio).
+A visualization trainer based on image-to-sound sensory substitution (the principle behind The vOICe by P. B. L. Meijer; an independent Web Audio implementation).
 
-## Цикл тренировки
-Уровень сложности → «Начать» → отсчёт (закрыть глаза) → N сканов фигуры звуком → двойной сигнал «откройте глаза» → сравнение и оценка (совпало / частично / нет) → «Далее».
+## Training loop
+Difficulty level → "Start" → countdown (close your eyes) → N sound scans of the shape → double beep "open your eyes" → compare and rate (match / partial / no match) → "Next".
 
-## Кодирование
-- Горизонталь = время, скан слева направо (по умолчанию 1 с).
-- Вертикаль = высота тона, экспоненциально 500–5000 Гц (верх — высокий).
-- Яркость = громкость. Стерео: звук смещается из левого уха в правое.
-- Растр 64×64.
+## Encoding
+- Horizontal = time, scanned left to right (1 s by default).
+- Vertical = pitch, exponential 500–5000 Hz (top is high).
+- Brightness = loudness. Stereo: the sound pans from the left ear to the right.
+- 64×64 raster.
 
-## Уровни
-1 Линии · 2 Линии и углы · 3 Простые фигуры · 4 Простые фигуры+ (повороты, заливка) · 5 Многоугольники · 6 Искажённые фигуры · 7 Кривые · 8 Смешанные контуры · 9 Две фигуры · 10 Сцены (2–3 фигуры)
+## Levels
+1 Lines · 2 Lines & angles · 3 Simple shapes · 4 Simple shapes+ (rotations, fill) · 5 Polygons · 6 Distorted shapes · 7 Curves · 8 Mixed outlines · 9 Two shapes · 10 Scenes (2–3 shapes)
 
-## Режим «Буквы и слова»
-1 Простые буквы (Г, Т, П…) · 2 Буквы с диагоналями · 3 Округлые буквы · 4 Любая буква · 5 Две буквы · 6 Слова из 3 букв · 7 Из 4 букв · 8 Из 5 букв · 9 Из 6–7 букв · 10 Длинные слова (8–10 букв)
+## "Letters & words" mode
+1 Simple letters (E, F, H, I, L, T) · 2 Diagonal letters · 3 Round letters · 4 Any letter · 5 Two letters · 6 3-letter words · 7 4-letter words · 8 5-letter words · 9 6–7-letter words · 10 Long words (8–10 letters)
 
-Окно растягивается по длине слова; скан по умолчанию удлиняется пропорционально, чтобы время на букву было постоянным. Есть вариант строчных букв.
+The window stretches to fit the word; by default the scan gets proportionally longer so the time per letter stays constant. A lowercase option is available.
 
-Статистика хранится в localStorage браузера и выгружается в CSV (время, уровень, фигура, оценка, длительность скана, число повторов).
+Statistics are stored in the browser's localStorage and can be exported to CSV (time, level, shape, rating, scan duration, number of repeats).
